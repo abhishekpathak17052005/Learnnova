@@ -1,0 +1,1260 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Learn nova - AI-Powered Learning Platform</title>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary-gradient: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            --secondary-gradient: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            --success-color: #00d4aa;
+            --warning-color: #ffa502;
+            --danger-color: #ff6b6b;
+            --bg-color: #f5f7fa;
+            --card-bg: #ffffff;
+            --text-primary: #2d3436;
+            --text-secondary: #636e72;
+            --border-color: #e0e6ed;
+            --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.08);
+            --shadow-md: 0 4px 16px rgba(0, 0, 0, 0.12);
+            --shadow-lg: 0 8px 32px rgba(0, 0, 0, 0.15);
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: var(--bg-color);
+            color: var(--text-primary);
+            line-height: 1.6;
+        }
+
+        /* Landing Page */
+        .landing-page {
+            background: var(--primary-gradient);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            color: white;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .landing-page::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: 
+                radial-gradient(circle at 20% 50%, rgba(255,255,255,0.1) 0%, transparent 50%),
+                radial-gradient(circle at 80% 80%, rgba(255,255,255,0.05) 0%, transparent 50%);
+            pointer-events: none;
+        }
+
+        .landing-header {
+            padding: 25px 50px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: relative;
+            z-index: 1;
+        }
+
+        .brand {
+            font-size: 1.8em;
+            font-weight: 700;
+            letter-spacing: -0.5px;
+        }
+
+        .landing-hero {
+            flex: 1;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 60px 30px;
+            text-align: center;
+            position: relative;
+            z-index: 1;
+        }
+
+        .hero-content h1 {
+            font-size: 3.5em;
+            margin-bottom: 25px;
+            text-shadow: 2px 4px 8px rgba(0,0,0,0.2);
+            font-weight: 800;
+            line-height: 1.2;
+            letter-spacing: -1px;
+        }
+
+        .hero-content p {
+            font-size: 1.25em;
+            margin-bottom: 50px;
+            opacity: 0.95;
+            font-weight: 300;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .cta-buttons {
+            display: flex;
+            gap: 20px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .cta-btn {
+            padding: 14px 40px;
+            font-size: 1.05em;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            text-decoration: none;
+            display: inline-block;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+        }
+
+        .cta-btn-primary {
+            background: white;
+            color: #667eea;
+        }
+
+        .cta-btn-primary:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+        }
+
+        .cta-btn-primary:active {
+            transform: translateY(-2px);
+        }
+
+        .cta-btn-secondary {
+            background: rgba(255,255,255,0.15);
+            color: white;
+            border: 2px solid white;
+            backdrop-filter: blur(10px);
+        }
+
+        .cta-btn-secondary:hover {
+            background: rgba(255,255,255,0.25);
+            transform: translateY(-4px);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+        }
+
+        .cta-btn-secondary:active {
+            transform: translateY(-2px);
+        }
+
+        /* Dashboard */
+        .dashboard-container {
+            display: flex;
+            min-height: 100vh;
+            background: var(--bg-color);
+        }
+
+        .sidebar {
+            width: 270px;
+            background: var(--primary-gradient);
+            color: white;
+            padding: 30px 20px;
+            position: fixed;
+            height: 100vh;
+            overflow-y: auto;
+            left: 0;
+            top: 0;
+            box-shadow: 4px 0 20px rgba(0, 0, 0, 0.15);
+        }
+
+        .sidebar-brand {
+            font-size: 1.6em;
+            font-weight: 700;
+            margin-bottom: 35px;
+            padding-bottom: 25px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.15);
+            letter-spacing: -0.5px;
+        }
+
+        .sidebar-nav {
+            list-style: none;
+        }
+
+        .sidebar-nav li {
+            margin-bottom: 8px;
+        }
+
+        .sidebar-nav a {
+            display: flex;
+            align-items: center;
+            padding: 13px 18px;
+            color: rgba(255, 255, 255, 0.7);
+            text-decoration: none;
+            border-radius: 8px;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            cursor: pointer;
+            font-weight: 500;
+        }
+
+        .sidebar-nav a:hover,
+        .sidebar-nav a.active {
+            background: rgba(255, 255, 255, 0.15);
+            color: white;
+            transform: translateX(5px);
+        }
+
+        .sidebar-nav span {
+            margin-left: 12px;
+        }
+
+        .sidebar-footer {
+            position: absolute;
+            bottom: 25px;
+            left: 20px;
+            right: 20px;
+        }
+
+        .logout-btn {
+            width: 100%;
+            padding: 12px 15px;
+            background: rgba(255, 255, 255, 0.1);
+            color: white;
+            border: 1.5px solid rgba(255, 255, 255, 0.3);
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-weight: 600;
+            font-size: 0.95em;
+        }
+
+        .logout-btn:hover {
+            background: rgba(255, 255, 255, 0.2);
+            border-color: rgba(255, 255, 255, 0.5);
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+        }
+
+        .main-content {
+            flex: 1;
+            margin-left: 270px;
+            padding: 35px;
+        }
+
+        .header {
+            background: var(--card-bg);
+            padding: 25px 35px;
+            border-radius: 12px;
+            box-shadow: var(--shadow-md);
+            margin-bottom: 35px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .header h1 {
+            font-size: 2.2em;
+            color: var(--text-primary);
+            font-weight: 700;
+        }
+
+        .header-info {
+            display: flex;
+            align-items: center;
+            gap: 25px;
+        }
+
+        .user-profile {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .avatar {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background: var(--primary-gradient);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: 700;
+            font-size: 1.3em;
+            box-shadow: 0 4px 12px rgba(102, 126, 234, 0.3);
+        }
+
+        .user-name {
+            font-weight: 600;
+            color: var(--text-primary);
+            font-size: 0.95em;
+        }
+
+        .dashboard-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 25px;
+            margin-bottom: 35px;
+        }
+
+        .card {
+            background: var(--card-bg);
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: var(--shadow-md);
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            border: 1px solid var(--border-color);
+        }
+
+        .card:hover {
+            box-shadow: var(--shadow-lg);
+            transform: translateY(-8px);
+            border-color: #667eea;
+        }
+
+        .card-icon {
+            font-size: 2.8em;
+            margin-bottom: 20px;
+        }
+
+        .card-title {
+            font-size: 0.85em;
+            color: var(--text-secondary);
+            margin-bottom: 12px;
+            text-transform: uppercase;
+            letter-spacing: 1.2px;
+            font-weight: 600;
+        }
+
+        .card-value {
+            font-size: 2.5em;
+            font-weight: 800;
+            background: var(--primary-gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 15px;
+        }
+
+        .card-subtitle {
+            font-size: 0.85em;
+            color: var(--text-secondary);
+            font-weight: 500;
+        }
+
+        .progress-bar {
+            width: 100%;
+            height: 10px;
+            background: var(--border-color);
+            border-radius: 10px;
+            overflow: hidden;
+            margin-top: 18px;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: var(--primary-gradient);
+            transition: width 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            box-shadow: 0 0 10px rgba(102, 126, 234, 0.4);
+        }
+
+        .charts-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 25px;
+            margin-bottom: 35px;
+        }
+
+        .chart-card {
+            background: var(--card-bg);
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: var(--shadow-md);
+            border: 1px solid var(--border-color);
+            transition: all 0.3s ease;
+        }
+
+        .chart-card:hover {
+            box-shadow: var(--shadow-lg);
+            border-color: #667eea;
+        }
+
+        .chart-title {
+            font-weight: 700;
+            color: var(--text-primary);
+            margin-bottom: 25px;
+            font-size: 1.15em;
+        }
+
+        .chart-container {
+            position: relative;
+            height: 300px;
+        }
+
+        .page-content {
+            display: none;
+        }
+
+        .page-content.active {
+            display: block;
+            animation: fadeIn 0.3s ease-in;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(10px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .hidden {
+            display: none;
+        }
+
+        .topics-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));
+            gap: 18px;
+        }
+
+        .topic-card {
+            background: var(--card-bg);
+            padding: 22px;
+            border-radius: 10px;
+            border-left: 5px solid #667eea;
+            cursor: pointer;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            box-shadow: var(--shadow-sm);
+            border: 1px solid var(--border-color);
+        }
+
+        .topic-card:hover {
+            box-shadow: var(--shadow-lg);
+            transform: translateY(-6px);
+            border-left-color: #764ba2;
+            border-right: 1px solid #667eea;
+        }
+
+        .topic-name {
+            font-weight: 700;
+            color: var(--text-primary);
+            margin-bottom: 10px;
+            font-size: 0.95em;
+        }
+
+        .topic-score {
+            background: var(--primary-gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            font-weight: 700;
+            margin-bottom: 12px;
+            font-size: 1.1em;
+        }
+
+        .topic-progress {
+            height: 7px;
+            background: var(--border-color);
+            border-radius: 5px;
+            overflow: hidden;
+        }
+
+        .topic-progress-fill {
+            height: 100%;
+            background: var(--primary-gradient);
+            box-shadow: 0 0 8px rgba(102, 126, 234, 0.3);
+        }
+
+        .recommendation-item {
+            background: linear-gradient(135deg, rgba(102, 126, 234, 0.05) 0%, rgba(118, 75, 162, 0.05) 100%);
+            padding: 25px;
+            border-radius: 10px;
+            margin-bottom: 20px;
+            border-left: 5px solid #667eea;
+            border: 1px solid var(--border-color);
+            border-left: 5px solid #667eea;
+            transition: all 0.3s ease;
+        }
+
+        .recommendation-item:hover {
+            box-shadow: var(--shadow-md);
+            border-left-color: #764ba2;
+        }
+
+        .recommendation-title {
+            font-weight: 700;
+            color: var(--text-primary);
+            margin-bottom: 12px;
+            font-size: 1.05em;
+        }
+
+        .recommendation-description {
+            color: var(--text-secondary);
+            font-size: 0.95em;
+            line-height: 1.7;
+        }
+
+        .recommendation-action {
+            margin-top: 18px;
+        }
+
+        .btn {
+            padding: 12px 28px;
+            background: var(--primary-gradient);
+            color: white;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            text-decoration: none;
+            display: inline-block;
+            font-size: 0.95em;
+            box-shadow: 0 4px 15px rgba(102, 126, 234, 0.3);
+        }
+
+        .btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 25px rgba(102, 126, 234, 0.4);
+        }
+
+        .btn:active {
+            transform: translateY(-1px);
+        }
+
+        .btn-secondary {
+            background: var(--border-color);
+            color: var(--text-primary);
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        .btn-secondary:hover {
+            background: #d0d6e0;
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
+        }
+
+        .tabs {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 25px;
+            border-bottom: 2px solid var(--border-color);
+        }
+
+        .tab {
+            padding: 13px 25px;
+            background: none;
+            border: none;
+            cursor: pointer;
+            font-size: 0.95em;
+            color: var(--text-secondary);
+            font-weight: 600;
+            border-bottom: 3px solid transparent;
+            transition: all 0.3s ease;
+            margin-bottom: -2px;
+        }
+
+        .tab.active {
+            color: #667eea;
+            border-bottom-color: #667eea;
+        }
+
+        .tab:hover {
+            color: #667eea;
+        }
+
+        .menu-toggle {
+            display: none;
+            background: none;
+            border: none;
+            font-size: 1.5em;
+            cursor: pointer;
+            color: #667eea;
+        }
+
+        input[type="text"],
+        input[type="email"],
+        input[type="password"] {
+            width: 100%;
+            padding: 12px 15px;
+            border: 1.5px solid var(--border-color);
+            border-radius: 8px;
+            font-family: inherit;
+            font-size: 0.95em;
+            transition: all 0.3s ease;
+            background: white;
+        }
+
+        input[type="text"]:focus,
+        input[type="email"]:focus,
+        input[type="password"]:focus {
+            outline: none;
+            border-color: #667eea;
+            box-shadow: 0 0 0 4px rgba(102, 126, 234, 0.1);
+        }
+
+        input::placeholder {
+            color: var(--text-secondary);
+            opacity: 0.7;
+        }
+
+        .badge {
+            display: inline-block;
+            padding: 6px 14px;
+            background: #667eea;
+            color: white;
+            border-radius: 20px;
+            font-size: 0.85em;
+            font-weight: 600;
+            margin-left: 10px;
+        }
+
+        .badge.success {
+            background: var(--success-color);
+        }
+
+        @media (max-width: 1024px) {
+            .sidebar {
+                width: 70px;
+            }
+
+            .sidebar-brand,
+            .sidebar-nav span {
+                display: none;
+            }
+
+            .sidebar-nav a {
+                justify-content: center;
+                padding: 15px;
+            }
+
+            .main-content {
+                margin-left: 70px;
+                padding: 25px;
+            }
+
+            .header {
+                flex-direction: column;
+                gap: 20px;
+                align-items: flex-start;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .sidebar {
+                position: fixed;
+                left: -260px;
+                z-index: 1000;
+                transition: all 0.3s ease;
+                width: 260px;
+            }
+
+            .sidebar.mobile-open {
+                left: 0;
+            }
+
+            .main-content {
+                margin-left: 0;
+                padding: 20px;
+            }
+
+            .landing-header {
+                padding: 20px 25px;
+                flex-direction: column;
+                gap: 20px;
+                align-items: flex-start;
+            }
+
+            .cta-buttons {
+                flex-direction: column;
+                align-items: center;
+                width: 100%;
+            }
+
+            .cta-btn {
+                width: 100%;
+                max-width: 300px;
+            }
+
+            .hero-content h1 {
+                font-size: 2.5em;
+            }
+
+            .dashboard-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .charts-container {
+                grid-template-columns: 1fr;
+            }
+
+            .topics-grid {
+                grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+            }
+
+            .menu-toggle {
+                display: block;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Landing Page -->
+    <div id="landing-view" class="landing-page">
+        <div class="landing-header">
+            <div class="brand">🎓 Learn nova</div>
+            <div class="cta-buttons">
+                <button class="cta-btn cta-btn-primary" onclick="showLogin()">Sign In</button>
+                <button class="cta-btn cta-btn-secondary" onclick="showRegister()">Sign Up</button>
+            </div>
+        </div>
+        
+        <div class="landing-hero">
+            <div class="hero-content">
+                <h1>AI-Powered Personalized Learning</h1>
+                <p>Learn at your own pace with intelligent recommendations tailored to your learning style</p>
+                <div class="cta-buttons">
+                    <button class="cta-btn cta-btn-primary" onclick="showLogin()">Get Started</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Auth Modal -->
+    <div id="auth-modal" class="hidden" style="position: fixed; top: 0; left: 0; right: 0; bottom: 0; background: rgba(0,0,0,0.5); display: flex; align-items: center; justify-content: center; z-index: 999;">
+        <div style="background: white; padding: 40px; border-radius: 10px; width: 90%; max-width: 450px;">
+            <div style="text-align: right; margin-bottom: 20px;">
+                <button onclick="closeAuth()" style="background: none; border: none; font-size: 1.5em; cursor: pointer;">✕</button>
+            </div>
+
+            <!-- Login Form -->
+            <div id="login-section">
+                <h2 style="margin-bottom: 30px; color: #333;">Sign In</h2>
+                <div class="error-message" id="login-error" style="background: #fee; color: #c33; padding: 12px 15px; border-radius: 5px; margin-bottom: 20px; font-size: 0.9em; border-left: 4px solid #c33; display: none;"></div>
+                
+                <form onsubmit="handleLogin(event)">
+                    <div style="margin-bottom: 20px;">
+                        <label style="display: block; margin-bottom: 8px; font-weight: 500;">Email Address</label>
+                        <input type="email" id="login-email" placeholder="you@example.com" required style="width: 100%; padding: 10px; border: 1px solid #ddd; border-radius: 5px; font-family: inherit;">
+                    </div>
+
+                    <div style="margin-bottom: 20px;">
+                        <label style="display: block; margin-bottom: 8px; font-weight: 500;">Password</label>
+                        <input type="password" id="login-password" placeholder="Enter your password" required style="width: 100%; padding: 10px; border: 1px solid #ddd; border-radius: 5px; font-family: inherit;">
+                    </div>
+
+                    <button type="submit" class="btn" style="width: 100%; margin-bottom: 15px;">Sign In</button>
+                </form>
+
+                <div style="text-align: center; color: #999;">
+                    Don't have an account? <a onclick="showRegister()" style="color: #667eea; cursor: pointer; font-weight: 600;">Create one</a>
+                </div>
+            </div>
+
+            <!-- Register Form -->
+            <div id="register-section" style="display: none;">
+                <h2 style="margin-bottom: 30px; color: #333;">Create Account</h2>
+                <div class="error-message" id="register-error" style="background: #fee; color: #c33; padding: 12px 15px; border-radius: 5px; margin-bottom: 20px; font-size: 0.9em; border-left: 4px solid #c33; display: none;"></div>
+                
+                <form onsubmit="handleRegister(event)">
+                    <div style="margin-bottom: 15px;">
+                        <label style="display: block; margin-bottom: 8px; font-weight: 500;">Full Name</label>
+                        <input type="text" id="register-name" placeholder="John Doe" required style="width: 100%; padding: 10px; border: 1px solid #ddd; border-radius: 5px; font-family: inherit;">
+                    </div>
+
+                    <div style="margin-bottom: 15px;">
+                        <label style="display: block; margin-bottom: 8px; font-weight: 500;">Email Address</label>
+                        <input type="email" id="register-email" placeholder="you@example.com" required style="width: 100%; padding: 10px; border: 1px solid #ddd; border-radius: 5px; font-family: inherit;">
+                    </div>
+
+                    <div style="margin-bottom: 15px;">
+                        <label style="display: block; margin-bottom: 8px; font-weight: 500;">Password</label>
+                        <input type="password" id="register-password" placeholder="Min. 8 characters" required minlength="8" style="width: 100%; padding: 10px; border: 1px solid #ddd; border-radius: 5px; font-family: inherit;">
+                    </div>
+
+                    <div style="margin-bottom: 15px;">
+                        <label style="display: block; margin-bottom: 8px; font-weight: 500;">Subject</label>
+                        <input type="text" id="register-subject" placeholder="e.g., Mathematics, Engineering" required style="width: 100%; padding: 10px; border: 1px solid #ddd; border-radius: 5px; font-family: inherit;">
+                    </div>
+
+                    <button type="submit" class="btn" style="width: 100%; margin-bottom: 15px;">Create Account</button>
+                </form>
+
+                <div style="text-align: center; color: #999;">
+                    Already have an account? <a onclick="showLogin()" style="color: #667eea; cursor: pointer; font-weight: 600;">Sign in</a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Dashboard -->
+    <div id="dashboard-view" class="dashboard-container hidden">
+        <aside class="sidebar">
+            <div class="sidebar-brand">🎓 Learn nova</div>
+            <ul class="sidebar-nav">
+                <li><a class="nav-link active" data-page="overview">
+                    <span>📊 Overview</span>
+                </a></li>
+                <li><a class="nav-link" data-page="topics">
+                    <span>📚 Topics</span>
+                </a></li>
+                <li><a class="nav-link" data-page="quizzes">
+                    <span>✏️ Quizzes</span>
+                </a></li>
+                <li><a class="nav-link" data-page="recommendations">
+                    <span>🤖 AI Recommendations</span>
+                </a></li>
+                <li><a class="nav-link" data-page="progress">
+                    <span>📈 Progress</span>
+                </a></li>
+            </ul>
+            <div class="sidebar-footer">
+                <button class="logout-btn" onclick="handleLogout()">Logout</button>
+            </div>
+        </aside>
+
+        <main class="main-content">
+            <div class="header">
+                <div>
+                    <button class="menu-toggle" onclick="toggleMobileSidebar()">☰</button>
+                    <h1>Dashboard</h1>
+                </div>
+                <div class="header-info">
+                    <div class="user-profile">
+                        <div class="avatar" id="avatar">J</div>
+                        <div class="user-name" id="user-name">John Doe</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Overview Page -->
+            <div id="overview" class="page-content active">
+                <div class="dashboard-grid">
+                    <div class="card">
+                        <div class="card-icon">📚</div>
+                        <div class="card-title">Subject</div>
+                        <div class="card-value" id="subject-name">Engineering</div>
+                        <div class="card-subtitle">Currently Learning</div>
+                    </div>
+
+                    <div class="card">
+                        <div class="card-icon">⭐</div>
+                        <div class="card-title">Overall Score</div>
+                        <div class="card-value" id="overall-score">78%</div>
+                        <div class="progress-bar">
+                            <div class="progress-fill" style="width: 78%"></div>
+                        </div>
+                    </div>
+
+                    <div class="card">
+                        <div class="card-icon">✅</div>
+                        <div class="card-title">Quizzes Completed</div>
+                        <div class="card-value" id="quizzes-completed">12</div>
+                        <div class="card-subtitle">Out of 20 total</div>
+                    </div>
+
+                    <div class="card">
+                        <div class="card-icon">🔥</div>
+                        <div class="card-title">Learning Streak</div>
+                        <div class="card-value" id="learning-streak">7 days</div>
+                        <div class="card-subtitle">Keep it up!</div>
+                    </div>
+                </div>
+
+                <div class="charts-container">
+                    <div class="chart-card">
+                        <div class="chart-title">Performance Over Time</div>
+                        <div class="chart-container">
+                            <canvas id="performanceChart"></canvas>
+                        </div>
+                    </div>
+
+                    <div class="chart-card">
+                        <div class="chart-title">Topic Performance</div>
+                        <div class="chart-container">
+                            <canvas id="topicChart"></canvas>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Topics Page -->
+            <div id="topics" class="page-content">
+                <div class="card">
+                    <h3 style="margin-bottom: 20px;">Learning Topics</h3>
+                    <div class="topics-grid">
+                        <div class="topic-card">
+                            <div class="topic-name">Circuit Analysis</div>
+                            <div class="topic-score">89/100</div>
+                            <div class="topic-progress">
+                                <div class="topic-progress-fill" style="width: 89%"></div>
+                            </div>
+                        </div>
+                        <div class="topic-card">
+                            <div class="topic-name">Digital Systems</div>
+                            <div class="topic-score">76/100</div>
+                            <div class="topic-progress">
+                                <div class="topic-progress-fill" style="width: 76%"></div>
+                            </div>
+                        </div>
+                        <div class="topic-card">
+                            <div class="topic-name">Signals</div>
+                            <div class="topic-score">65/100</div>
+                            <div class="topic-progress">
+                                <div class="topic-progress-fill" style="width: 65%"></div>
+                            </div>
+                        </div>
+                        <div class="topic-card">
+                            <div class="topic-name">Power Systems</div>
+                            <div class="topic-score">72/100</div>
+                            <div class="topic-progress">
+                                <div class="topic-progress-fill" style="width: 72%"></div>
+                            </div>
+                        </div>
+                        <div class="topic-card">
+                            <div class="topic-name">Electromagnetics</div>
+                            <div class="topic-score">81/100</div>
+                            <div class="topic-progress">
+                                <div class="topic-progress-fill" style="width: 81%"></div>
+                            </div>
+                        </div>
+                        <div class="topic-card">
+                            <div class="topic-name">Control Systems</div>
+                            <div class="topic-score">58/100</div>
+                            <div class="topic-progress">
+                                <div class="topic-progress-fill" style="width: 58%"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Quizzes Page -->
+            <div id="quizzes" class="page-content">
+                <div class="card">
+                    <h3 style="margin-bottom: 20px;">Quiz Results</h3>
+                    <div class="tabs">
+                        <button class="tab active" onclick="filterQuizzes('all')">All</button>
+                        <button class="tab" onclick="filterQuizzes('completed')">Completed</button>
+                        <button class="tab" onclick="filterQuizzes('pending')">Pending</button>
+                    </div>
+
+                    <div id="quiz-list">
+                        <div style="padding: 20px; border: 1px solid #eee; border-radius: 8px; margin-bottom: 15px; display: flex; justify-content: space-between; align-items: center;">
+                            <div>
+                                <strong>Circuit Analysis Quiz</strong>
+                                <p style="color: #999; font-size: 0.9em; margin-top: 5px;">Completed on Feb 8, 2026</p>
+                            </div>
+                            <div style="text-align: right;">
+                                <span class="badge success">85%</span>
+                            </div>
+                        </div>
+
+                        <div style="padding: 20px; border: 1px solid #eee; border-radius: 8px; margin-bottom: 15px; display: flex; justify-content: space-between; align-items: center;">
+                            <div>
+                                <strong>Digital Systems Quiz</strong>
+                                <p style="color: #999; font-size: 0.9em; margin-top: 5px;">Completed on Feb 7, 2026</p>
+                            </div>
+                            <div style="text-align: right;">
+                                <span class="badge success">92%</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Recommendations Page -->
+            <div id="recommendations" class="page-content">
+                <div class="card">
+                    <h3 style="margin-bottom: 20px;">AI-Powered Recommendations</h3>
+                    
+                    <div class="recommendation-item">
+                        <div class="recommendation-title">Focus on Control Systems</div>
+                        <div class="recommendation-description">
+                            Your performance in Control Systems (58%) is below your average. We recommend spending more time on system modeling and stability analysis.
+                        </div>
+                        <div class="recommendation-action">
+                            <button class="btn">Start Practice</button>
+                        </div>
+                    </div>
+
+                    <div class="recommendation-item">
+                        <div class="recommendation-title">Master Circuit Analysis</div>
+                        <div class="recommendation-description">
+                            You're doing great in Circuit Analysis (89%)! To reach 95%, focus on complex network analysis. We've prepared advanced problems for you.
+                        </div>
+                        <div class="recommendation-action">
+                            <button class="btn">Challenge Yourself</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Progress Page -->
+            <div id="progress" class="page-content">
+                <div class="charts-container">
+                    <div class="chart-card">
+                        <div class="chart-title">Weekly Progress</div>
+                        <div class="chart-container">
+                            <canvas id="weeklyChart"></canvas>
+                        </div>
+                    </div>
+
+                    <div class="chart-card">
+                        <div class="chart-title">Time Spent Learning</div>
+                        <div class="chart-container">
+                            <canvas id="timeChart"></canvas>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card" style="margin-top: 20px;">
+                    <h3 style="margin-bottom: 20px;">Detailed Statistics</h3>
+                    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 20px;">
+                        <div>
+                            <div style="color: #999; font-size: 0.9em; margin-bottom: 10px;">Total Study Time</div>
+                            <div style="font-size: 2em; font-weight: bold; color: #667eea;">45 hrs</div>
+                        </div>
+                        <div>
+                            <div style="color: #999; font-size: 0.9em; margin-bottom: 10px;">Avg. Daily Time</div>
+                            <div style="font-size: 2em; font-weight: bold; color: #667eea;">1.2 hrs</div>
+                        </div>
+                        <div>
+                            <div style="color: #999; font-size: 0.9em; margin-bottom: 10px;">Problems Solved</div>
+                            <div style="font-size: 2em; font-weight: bold; color: #667eea;">234</div>
+                        </div>
+                        <div>
+                            <div style="color: #999; font-size: 0.9em; margin-bottom: 10px;">Achievements</div>
+                            <div style="font-size: 2em; font-weight: bold; color: #667eea;">8</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script>
+        // Auth handling
+        function showLogin() {
+            document.getElementById('login-section').style.display = 'block';
+            document.getElementById('register-section').style.display = 'none';
+            document.getElementById('auth-modal').classList.remove('hidden');
+            document.getElementById('auth-modal').style.display = 'flex';
+        }
+
+        function showRegister() {
+            document.getElementById('login-section').style.display = 'none';
+            document.getElementById('register-section').style.display = 'block';
+            document.getElementById('auth-modal').classList.remove('hidden');
+            document.getElementById('auth-modal').style.display = 'flex';
+        }
+
+        function closeAuth() {
+            document.getElementById('auth-modal').classList.add('hidden');
+            document.getElementById('auth-modal').style.display = 'none';
+        }
+
+        function handleLogin(event) {
+            event.preventDefault();
+            const email = document.getElementById('login-email').value;
+            const password = document.getElementById('login-password').value;
+
+            if (password.length < 8) {
+                showAuthError('login-error', 'Password must be at least 8 characters');
+                return;
+            }
+
+            localStorage.setItem('currentUser', JSON.stringify({ name: 'User', email: email, subject: 'Engineering' }));
+            showDashboard();
+        }
+
+        function handleRegister(event) {
+            event.preventDefault();
+            const name = document.getElementById('register-name').value;
+            const email = document.getElementById('register-email').value;
+            const password = document.getElementById('register-password').value;
+            const subject = document.getElementById('register-subject').value;
+
+            if (password.length < 8) {
+                showAuthError('register-error', 'Password must be at least 8 characters');
+                return;
+            }
+
+            localStorage.setItem('newUser', JSON.stringify({ name: name, email: email, subject: subject }));
+            showDashboard();
+        }
+
+        function showAuthError(elementId, message) {
+            const errorDiv = document.getElementById(elementId);
+            errorDiv.textContent = message;
+            errorDiv.style.display = 'block';
+        }
+
+        function showDashboard() {
+            document.getElementById('landing-view').style.display = 'none';
+            document.getElementById('auth-modal').classList.add('hidden');
+            document.getElementById('dashboard-view').classList.remove('hidden');
+            loadUserData();
+            setTimeout(() => initPerformanceChart(), 100);
+            setTimeout(() => initTopicChart(), 100);
+        }
+
+        function handleLogout() {
+            if (confirm('Are you sure you want to logout?')) {
+                localStorage.removeItem('currentUser');
+                localStorage.removeItem('newUser');
+                document.getElementById('dashboard-view').classList.add('hidden');
+                document.getElementById('landing-view').style.display = 'flex';
+                document.getElementById('landing-view').style.flexDirection = 'column';
+                closeAuth();
+            }
+        }
+
+        // Dashboard functionality
+        function loadUserData() {
+            const newUser = JSON.parse(localStorage.getItem('newUser')) || {};
+            const userData = newUser.name ? newUser : { name: 'John Doe', email: 'john@example.com', subject: 'Engineering' };
+            
+            document.getElementById('user-name').textContent = userData.name || 'User';
+            document.getElementById('avatar').textContent = (userData.name || 'U').charAt(0).toUpperCase();
+            document.getElementById('subject-name').textContent = userData.subject || 'Engineering';
+        }
+
+        // Navigation
+        document.querySelectorAll('.nav-link').forEach(link => {
+            link.addEventListener('click', (e) => {
+                const page = e.currentTarget.dataset.page;
+                switchPage(page);
+                
+                document.querySelectorAll('.nav-link').forEach(l => l.classList.remove('active'));
+                e.currentTarget.classList.add('active');
+            });
+        });
+
+        function switchPage(pageName) {
+            document.querySelectorAll('.page-content').forEach(page => {
+                page.classList.remove('active');
+            });
+            
+            const page = document.getElementById(pageName);
+            if (page) {
+                page.classList.add('active');
+                
+                if (pageName === 'progress') {
+                    setTimeout(() => initWeeklyChart(), 100);
+                    setTimeout(() => initTimeChart(), 100);
+                }
+            }
+        }
+
+        // Charts
+        function initPerformanceChart() {
+            const ctx = document.getElementById('performanceChart');
+            if (ctx && !ctx.chart) {
+                ctx.chart = new Chart(ctx, {
+                    type: 'line',
+                    data: {
+                        labels: ['Week 1', 'Week 2', 'Week 3', 'Week 4', 'Week 5'],
+                        datasets: [{
+                            label: 'Performance Score',
+                            data: [65, 70, 75, 72, 78],
+                            borderColor: '#667eea',
+                            backgroundColor: 'rgba(102, 126, 234, 0.1)',
+                            borderWidth: 2,
+                            fill: true,
+                            tension: 0.4
+                        }]
+                    },
+                    options: {
+                        responsive: true,
+                        maintainAspectRatio: false,
+                        scales: { y: { beginAtZero: true, max: 100 } }
+                    }
+                });
+            }
+        }
+
+        function initTopicChart() {
+            const ctx = document.getElementById('topicChart');
+            if (ctx && !ctx.chart) {
+                ctx.chart = new Chart(ctx, {
+                    type: 'bar',
+                    data: {
+                        labels: ['Circuit', 'Digital', 'Signals', 'Power', 'EM'],
+                        datasets: [{
+                            label: 'Score',
+                            data: [89, 76, 65, 72, 81],
+                            backgroundColor: ['#667eea', '#764ba2', '#f093fb', '#4facfe', '#00f2fe']
+                        }]
+                    },
+                    options: {
+                        responsive: true,
+                        maintainAspectRatio: false,
+                        scales: { y: { beginAtZero: true, max: 100 } }
+                    }
+                });
+            }
+        }
+
+        function initWeeklyChart() {
+            const ctx = document.getElementById('weeklyChart');
+            if (ctx && !ctx.chart) {
+                ctx.chart = new Chart(ctx, {
+                    type: 'bar',
+                    data: {
+                        labels: ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'],
+                        datasets: [{
+                            label: 'Score',
+                            data: [70, 75, 68, 82, 78, 85, 90],
+                            backgroundColor: '#667eea'
+                        }]
+                    },
+                    options: {
+                        responsive: true,
+                        maintainAspectRatio: false,
+                        scales: { y: { beginAtZero: true, max: 100 } }
+                    }
+                });
+            }
+        }
+
+        function initTimeChart() {
+            const ctx = document.getElementById('timeChart');
+            if (ctx && !ctx.chart) {
+                ctx.chart = new Chart(ctx, {
+                    type: 'doughnut',
+                    data: {
+                        labels: ['Circuits', 'Digital', 'Signals', 'Practice'],
+                        datasets: [{
+                            data: [15, 10, 12, 8],
+                            backgroundColor: ['#667eea', '#764ba2', '#f093fb', '#4facfe']
+                        }]
+                    },
+                    options: {
+                        responsive: true,
+                        maintainAspectRatio: false
+                    }
+                });
+            }
+        }
+
+        function toggleMobileSidebar() {
+            document.querySelector('.sidebar').classList.toggle('mobile-open');
+        }
+
+        function filterQuizzes(filter) {
+            console.log('Filtering:', filter);
+        }
+    </script>
+</body>
+</html>

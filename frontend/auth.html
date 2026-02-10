@@ -1,0 +1,662 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Learnnova - Authentication</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        .auth-container {
+            width: 100%;
+            max-width: 450px;
+            background: white;
+            border-radius: 10px;
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.2);
+            overflow: hidden;
+        }
+
+        .auth-header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 40px 20px;
+            text-align: center;
+        }
+
+        .auth-header h1 {
+            font-size: 2.5em;
+            margin-bottom: 5px;
+            letter-spacing: 1px;
+        }
+
+        .auth-header p {
+            font-size: 0.95em;
+            opacity: 0.9;
+        }
+
+        .auth-tabs {
+            display: flex;
+            border-bottom: 2px solid #f0f0f0;
+        }
+
+        .auth-tab {
+            flex: 1;
+            padding: 15px;
+            text-align: center;
+            cursor: pointer;
+            font-weight: 600;
+            color: #999;
+            background: white;
+            border: none;
+            transition: all 0.3s ease;
+            font-size: 1em;
+        }
+
+        .auth-tab.active {
+            color: #667eea;
+            border-bottom: 3px solid #667eea;
+            margin-bottom: -2px;
+        }
+
+        .auth-tab:hover {
+            color: #667eea;
+        }
+
+        .auth-content {
+            padding: 40px 30px;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 8px;
+            color: #333;
+            font-weight: 500;
+            font-size: 0.95em;
+        }
+
+        input {
+            width: 100%;
+            padding: 12px 15px;
+            border: 1.5px solid #ddd;
+            border-radius: 5px;
+            font-size: 1em;
+            transition: all 0.3s ease;
+            font-family: inherit;
+        }
+
+        input:focus {
+            outline: none;
+            border-color: #667eea;
+            box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+        }
+
+        input::placeholder {
+            color: #bbb;
+        }
+
+        .password-toggle {
+            position: relative;
+        }
+
+        .password-toggle input {
+            padding-right: 45px;
+        }
+
+        .toggle-btn {
+            position: absolute;
+            right: 12px;
+            top: 40px;
+            background: none;
+            border: none;
+            color: #667eea;
+            cursor: pointer;
+            font-size: 1.1em;
+            padding: 0;
+        }
+
+        .form-footer {
+            margin-top: 15px;
+            font-size: 0.9em;
+        }
+
+        .form-footer a {
+            color: #667eea;
+            text-decoration: none;
+            font-weight: 600;
+        }
+
+        .form-footer a:hover {
+            text-decoration: underline;
+        }
+
+        .submit-btn {
+            width: 100%;
+            padding: 12px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            border-radius: 5px;
+            font-size: 1em;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            margin-top: 5px;
+        }
+
+        .submit-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(102, 126, 234, 0.3);
+        }
+
+        .submit-btn:active {
+            transform: translateY(0);
+        }
+
+        .error-message {
+            background: #fee;
+            color: #c33;
+            padding: 12px 15px;
+            border-radius: 5px;
+            margin-bottom: 20px;
+            font-size: 0.9em;
+            border-left: 4px solid #c33;
+            display: none;
+        }
+
+        .error-message.show {
+            display: block;
+        }
+
+        .success-message {
+            background: #efe;
+            color: #3c3;
+            padding: 12px 15px;
+            border-radius: 5px;
+            margin-bottom: 20px;
+            font-size: 0.9em;
+            border-left: 4px solid #3c3;
+            display: none;
+        }
+
+        .success-message.show {
+            display: block;
+        }
+
+        .form-divider {
+            display: flex;
+            align-items: center;
+            margin: 25px 0;
+        }
+
+        .form-divider::before,
+        .form-divider::after {
+            content: '';
+            flex: 1;
+            height: 1px;
+            background: #ddd;
+        }
+
+        .form-divider span {
+            padding: 0 10px;
+            color: #999;
+            font-size: 0.9em;
+        }
+
+        .social-buttons {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+            margin-bottom: 20px;
+        }
+
+        .social-btn {
+            padding: 10px;
+            border: 1.5px solid #ddd;
+            background: white;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 0.9em;
+            font-weight: 600;
+            color: #333;
+            transition: all 0.3s ease;
+        }
+
+        .social-btn:hover {
+            border-color: #667eea;
+            color: #667eea;
+        }
+
+        .hidden {
+            display: none;
+        }
+
+        .checkbox-group {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .checkbox-group input[type="checkbox"] {
+            width: auto;
+            margin: 0;
+        }
+
+        .checkbox-group label {
+            margin-bottom: 0;
+        }
+
+        @media (max-width: 600px) {
+            .auth-container {
+                max-width: 100%;
+                border-radius: 0;
+            }
+
+            .auth-header h1 {
+                font-size: 2em;
+            }
+
+            .auth-content {
+                padding: 30px 20px;
+            }
+
+            .social-buttons {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .loading {
+            opacity: 0.7;
+            pointer-events: none;
+        }
+
+        .spinner {
+            display: inline-block;
+            width: 16px;
+            height: 16px;
+            border: 3px solid rgba(255,255,255,.3);
+            border-radius: 50%;
+            border-top-color: white;
+            animation: spin 1s ease-in-out infinite;
+            margin-right: 8px;
+        }
+
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+    </style>
+</head>
+<body>
+    <div class="auth-container">
+        <!-- Header -->
+        <div class="auth-header">
+            <h1>🎓 Learn nova</h1>
+            <p>AI-Powered Personalized Learning Platform</p>
+        </div>
+
+        <!-- Tabs -->
+        <div class="auth-tabs">
+            <button class="auth-tab active" onclick="switchTab('login')">Login</button>
+            <button class="auth-tab" onclick="switchTab('register')">Register</button>
+        </div>
+
+        <!-- Content -->
+        <div class="auth-content">
+            <!-- Login Form -->
+            <div id="login-form" class="form-container">
+                <div class="error-message" id="login-error"></div>
+                <div class="success-message" id="login-success"></div>
+
+                <form onsubmit="handleLogin(event)">
+                    <div class="form-group">
+                        <label for="login-email">Email Address</label>
+                        <input 
+                            type="email" 
+                            id="login-email" 
+                            placeholder="you@example.com"
+                            required
+                        >
+                    </div>
+
+                    <div class="form-group">
+                        <label for="login-password">Password</label>
+                        <div class="password-toggle">
+                            <input 
+                                type="password" 
+                                id="login-password" 
+                                placeholder="Enter your password"
+                                required
+                            >
+                            <button type="button" class="toggle-btn" onclick="togglePassword('login-password')">👁️</button>
+                        </div>
+                    </div>
+
+                    <div class="checkbox-group">
+                        <input type="checkbox" id="remember-me">
+                        <label for="remember-me">Remember me</label>
+                    </div>
+
+                    <button type="submit" class="submit-btn">Sign In</button>
+
+                    <div class="form-footer">
+                        <a href="#forgot-password">Forgot your password?</a>
+                    </div>
+                </form>
+
+                <div class="form-divider">
+                    <span>or continue with</span>
+                </div>
+
+                <div class="social-buttons">
+                    <button class="social-btn" onclick="handleSocialLogin('google')">Google</button>
+                    <button class="social-btn" onclick="handleSocialLogin('github')">GitHub</button>
+                </div>
+
+                <div class="form-footer" style="text-align: center; margin-top: 20px;">
+                    Don't have an account? <a onclick="switchTab('register')">Create one</a>
+                </div>
+            </div>
+
+            <!-- Register Form -->
+            <div id="register-form" class="form-container hidden">
+                <div class="error-message" id="register-error"></div>
+                <div class="success-message" id="register-success"></div>
+
+                <form onsubmit="handleRegister(event)">
+                    <div class="form-group">
+                        <label for="register-name">Full Name</label>
+                        <input 
+                            type="text" 
+                            id="register-name" 
+                            placeholder="John Doe"
+                            required
+                        >
+                    </div>
+
+                    <div class="form-group">
+                        <label for="register-email">Email Address</label>
+                        <input 
+                            type="email" 
+                            id="register-email" 
+                            placeholder="you@example.com"
+                            required
+                        >
+                    </div>
+
+                    <div class="form-group">
+                        <label for="register-password">Password</label>
+                        <div class="password-toggle">
+                            <input 
+                                type="password" 
+                                id="register-password" 
+                                placeholder="Min. 8 characters"
+                                required
+                                minlength="8"
+                            >
+                            <button type="button" class="toggle-btn" onclick="togglePassword('register-password')">👁️</button>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="register-confirm-password">Confirm Password</label>
+                        <div class="password-toggle">
+                            <input 
+                                type="password" 
+                                id="register-confirm-password" 
+                                placeholder="Confirm your password"
+                                required
+                            >
+                            <button type="button" class="toggle-btn" onclick="togglePassword('register-confirm-password')">👁️</button>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="register-subject">Learning Subject</label>
+                        <input 
+                            type="text" 
+                            id="register-subject" 
+                            placeholder="e.g., Mathematics, Science"
+                            required
+                        >
+                    </div>
+
+                    <div class="checkbox-group" style="margin-bottom: 20px;">
+                        <input type="checkbox" id="terms" required>
+                        <label for="terms">I agree to the <a href="#terms" style="color: #667eea;">Terms & Conditions</a></label>
+                    </div>
+
+                    <button type="submit" class="submit-btn">Create Account</button>
+                </form>
+
+                <div class="form-divider">
+                    <span>or sign up with</span>
+                </div>
+
+                <div class="social-buttons">
+                    <button class="social-btn" onclick="handleSocialLogin('google')">Google</button>
+                    <button class="social-btn" onclick="handleSocialLogin('github')">GitHub</button>
+                </div>
+
+                <div class="form-footer" style="text-align: center; margin-top: 20px;">
+                    Already have an account? <a onclick="switchTab('login')">Sign in</a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Tab switching
+        function switchTab(tab) {
+            const loginForm = document.getElementById('login-form');
+            const registerForm = document.getElementById('register-form');
+            const tabs = document.querySelectorAll('.auth-tab');
+
+            if (tab === 'login') {
+                loginForm.classList.remove('hidden');
+                registerForm.classList.add('hidden');
+                tabs[0].classList.add('active');
+                tabs[1].classList.remove('active');
+            } else {
+                loginForm.classList.add('hidden');
+                registerForm.classList.remove('hidden');
+                tabs[0].classList.remove('active');
+                tabs[1].classList.add('active');
+            }
+
+            // Clear messages when switching tabs
+            clearMessages();
+        }
+
+        // Password visibility toggle
+        function togglePassword(inputId) {
+            const input = document.getElementById(inputId);
+            const btn = event.target;
+            if (input.type === 'password') {
+                input.type = 'text';
+                btn.textContent = '🙈';
+            } else {
+                input.type = 'password';
+                btn.textContent = '👁️';
+            }
+        }
+
+        // Form validation
+        function validateEmail(email) {
+            const regex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+            return regex.test(email);
+        }
+
+        function validatePassword(password) {
+            return password.length >= 8;
+        }
+
+        // Login handler
+        function handleLogin(event) {
+            event.preventDefault();
+            clearMessages();
+
+            const email = document.getElementById('login-email').value;
+            const password = document.getElementById('login-password').value;
+            const rememberMe = document.getElementById('remember-me').checked;
+
+            // Validation
+            if (!validateEmail(email)) {
+                showError('login-error', 'Please enter a valid email address');
+                return;
+            }
+
+            if (!validatePassword(password)) {
+                showError('login-error', 'Password must be at least 8 characters');
+                return;
+            }
+
+            // Simulate API call
+            const loginBtn = event.target.querySelector('.submit-btn');
+            loginBtn.innerHTML = '<span class="spinner"></span>Signing in...';
+            loginBtn.classList.add('loading');
+
+            setTimeout(() => {
+                loginBtn.innerHTML = 'Sign In';
+                loginBtn.classList.remove('loading');
+
+                // Store in localStorage for demo
+                localStorage.setItem('currentUser', JSON.stringify({
+                    email: email,
+                    rememberMe: rememberMe
+                }));
+
+                showSuccess('login-success', 'Login successful! Redirecting...');
+                
+                // Store login status
+                localStorage.setItem('isLoggedIn', 'true');
+                
+                setTimeout(() => {
+                    // Redirect to dashboard
+                    const basePath = window.location.pathname.substring(0, window.location.pathname.lastIndexOf('/'));
+                    window.location.href = window.location.origin + basePath + '/dashboard.html';
+                }, 1500);
+            }, 1500);
+        }
+
+        // Register handler
+        function handleRegister(event) {
+            event.preventDefault();
+            clearMessages();
+
+            const name = document.getElementById('register-name').value;
+            const email = document.getElementById('register-email').value;
+            const password = document.getElementById('register-password').value;
+            const confirmPassword = document.getElementById('register-confirm-password').value;
+            const subject = document.getElementById('register-subject').value;
+
+            // Validation
+            if (name.trim().length < 2) {
+                showError('register-error', 'Please enter a valid name');
+                return;
+            }
+
+            if (!validateEmail(email)) {
+                showError('register-error', 'Please enter a valid email address');
+                return;
+            }
+
+            if (!validatePassword(password)) {
+                showError('register-error', 'Password must be at least 8 characters');
+                return;
+            }
+
+            if (password !== confirmPassword) {
+                showError('register-error', 'Passwords do not match');
+                return;
+            }
+
+            if (subject.trim().length < 2) {
+                showError('register-error', 'Please select a learning subject');
+                return;
+            }
+
+            // Simulate API call
+            const registerBtn = event.target.querySelector('.submit-btn');
+            registerBtn.innerHTML = '<span class="spinner"></span>Creating account...';
+            registerBtn.classList.add('loading');
+
+            setTimeout(() => {
+                registerBtn.innerHTML = 'Create Account';
+                registerBtn.classList.remove('loading');
+
+                // Store in localStorage for demo
+                localStorage.setItem('newUser', JSON.stringify({
+                    name: name,
+                    email: email,
+                    subject: subject
+                }));
+
+                showSuccess('register-success', 'Account created successfully! Signing you in...');
+                
+                // Store login status
+                localStorage.setItem('isLoggedIn', 'true');
+                
+                setTimeout(() => {
+                    // Clear form
+                    event.target.reset();
+                    // Redirect to dashboard
+                    const basePath = window.location.pathname.substring(0, window.location.pathname.lastIndexOf('/'));
+                    window.location.href = window.location.origin + basePath + '/dashboard.html';
+                }, 1500);
+            }, 1500);
+        }
+
+        // Social login handler
+        function handleSocialLogin(provider) {
+            showSuccess(document.activeElement.closest('.form-container').querySelector('.success-message').id, 
+                       `Redirecting to ${provider.charAt(0).toUpperCase() + provider.slice(1)}...`);
+            console.log(`Social login with ${provider}`);
+            // In production, redirect to OAuth provider
+        }
+
+        // Message handlers
+        function showError(elementId, message) {
+            const errorDiv = document.getElementById(elementId);
+            errorDiv.textContent = message;
+            errorDiv.classList.add('show');
+        }
+
+        function showSuccess(elementId, message) {
+            const successDiv = document.getElementById(elementId);
+            successDiv.textContent = message;
+            successDiv.classList.add('show');
+        }
+
+        function clearMessages() {
+            document.querySelectorAll('.error-message, .success-message').forEach(el => {
+                el.classList.remove('show');
+            });
+        }
+
+        // Check if user is already logged in
+        window.addEventListener('load', () => {
+            const currentUser = localStorage.getItem('currentUser');
+            if (currentUser) {
+                console.log('User already logged in:', JSON.parse(currentUser));
+            }
+        });
+    </script>
+</body>
+</html>
